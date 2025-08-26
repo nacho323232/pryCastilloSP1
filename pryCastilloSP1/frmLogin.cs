@@ -16,5 +16,34 @@ namespace pryCastilloSP1
         {
             InitializeComponent();
         }
+
+        private void btnAceptar_Click(object sender, EventArgs e)
+        {
+            frmPrincipal frmPrincipal = new frmPrincipal();
+            frmPrincipal.ShowDialog();
+        }
+
+        private void btnCancelar_Click(object sender, EventArgs e)
+        {
+            txtUsuario.Text = "";
+
+            txtContraseña.Text = "";
+
+            lstModulo.SelectedIndex = -1;
+        }
+
+        private void txtUsuario_TextChanged(object sender, EventArgs e)
+        {
+            if (txtUsuario.Text == "")
+            { 
+
+                txtContraseña.Enabled = false;
+            }
+            else
+            {
+                txtContraseña.Enabled = true;
+            }
+       
+        }
     }
 }

@@ -35,7 +35,7 @@
             txtContraseña = new TextBox();
             btnAceptar = new Button();
             btnCancelar = new Button();
-            comboBox1 = new ComboBox();
+            lstModulo = new ComboBox();
             SuspendLayout();
             // 
             // lblUsuario
@@ -72,20 +72,26 @@
             // 
             txtUsuario.Font = new Font("Segoe UI", 12F);
             txtUsuario.Location = new Point(195, 54);
+            txtUsuario.MaxLength = 10;
             txtUsuario.Name = "txtUsuario";
             txtUsuario.Size = new Size(148, 29);
             txtUsuario.TabIndex = 3;
+            txtUsuario.TextChanged += txtUsuario_TextChanged;
             // 
             // txtContraseña
             // 
+            txtContraseña.Enabled = false;
             txtContraseña.Font = new Font("Segoe UI", 12F);
             txtContraseña.Location = new Point(195, 115);
+            txtContraseña.MaxLength = 10;
             txtContraseña.Name = "txtContraseña";
+            txtContraseña.PasswordChar = '#';
             txtContraseña.Size = new Size(148, 29);
             txtContraseña.TabIndex = 4;
             // 
             // btnAceptar
             // 
+            btnAceptar.Enabled = false;
             btnAceptar.Font = new Font("Segoe UI", 12F);
             btnAceptar.Location = new Point(411, 54);
             btnAceptar.Name = "btnAceptar";
@@ -93,6 +99,7 @@
             btnAceptar.TabIndex = 5;
             btnAceptar.Text = "Aceptar";
             btnAceptar.UseVisualStyleBackColor = true;
+            btnAceptar.Click += btnAceptar_Click;
             // 
             // btnCancelar
             // 
@@ -103,22 +110,25 @@
             btnCancelar.TabIndex = 6;
             btnCancelar.Text = "Cancelar";
             btnCancelar.UseVisualStyleBackColor = true;
+            btnCancelar.Click += btnCancelar_Click;
             // 
-            // comboBox1
+            // lstModulo
             // 
-            comboBox1.Font = new Font("Segoe UI", 12F);
-            comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(195, 170);
-            comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(148, 29);
-            comboBox1.TabIndex = 7;
+            lstModulo.Enabled = false;
+            lstModulo.Font = new Font("Segoe UI", 12F);
+            lstModulo.FormattingEnabled = true;
+            lstModulo.Items.AddRange(new object[] { "ADM", "SIST", "COM", "VTA" });
+            lstModulo.Location = new Point(195, 170);
+            lstModulo.Name = "lstModulo";
+            lstModulo.Size = new Size(148, 29);
+            lstModulo.TabIndex = 7;
             // 
             // frmLogin
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(710, 289);
-            Controls.Add(comboBox1);
+            Controls.Add(lstModulo);
             Controls.Add(btnCancelar);
             Controls.Add(btnAceptar);
             Controls.Add(txtContraseña);
@@ -141,6 +151,6 @@
         private TextBox txtContraseña;
         private Button btnAceptar;
         private Button btnCancelar;
-        private ComboBox comboBox1;
+        private ComboBox lstModulo;
     }
 }
