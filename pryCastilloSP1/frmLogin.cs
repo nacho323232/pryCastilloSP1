@@ -35,7 +35,7 @@ namespace pryCastilloSP1
         private void txtUsuario_TextChanged(object sender, EventArgs e)
         {
             if (txtUsuario.Text == "")
-            { 
+            {
 
                 txtContraseña.Enabled = false;
             }
@@ -43,7 +43,32 @@ namespace pryCastilloSP1
             {
                 txtContraseña.Enabled = true;
             }
-       
+
+        }
+
+        private void txtContraseña_TextChanged(object sender, EventArgs e)
+        {
+            if (txtContraseña.Text == "")
+            {
+
+                lstModulo.Enabled = false;
+            }
+            else
+            {
+                lstModulo.Enabled = true;
+            }
+        }
+
+        private void lstModulo_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (lstModulo.Text == "")
+            {
+                btnAceptar.Enabled = false;
+            }
+            else
+            {
+               btnAceptar.Enabled = true;
+            }
         }
     }
 }

@@ -88,6 +88,7 @@
             txtContraseña.PasswordChar = '#';
             txtContraseña.Size = new Size(148, 29);
             txtContraseña.TabIndex = 4;
+            txtContraseña.TextChanged += txtContraseña_TextChanged;
             // 
             // btnAceptar
             // 
@@ -122,6 +123,7 @@
             lstModulo.Name = "lstModulo";
             lstModulo.Size = new Size(148, 29);
             lstModulo.TabIndex = 7;
+            lstModulo.SelectedIndexChanged += lstModulo_SelectedIndexChanged;
             // 
             // frmLogin
             // 
